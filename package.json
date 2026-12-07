@@ -1,0 +1,32 @@
+{
+  "name": "airport-flight-backend",
+  "version": "1.0.0",
+  "description": "A web-based application for managing and scheduling flights across multiple airports.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ngueyeppatty/airport-flight-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ngueyeppatty/airport-flight-backend/issues"
+  },
+  "homepage": "https://github.com/ngueyeppatty/airport-flight-backend#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
