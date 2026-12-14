@@ -17,7 +17,7 @@ const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
 
-app.get('/api/health', (req, res) => {
+app.get('/api/server', (req, res) => {
   res.json({ status: 'ok', message: 'Flight scheduler API is running' });
 });
 
