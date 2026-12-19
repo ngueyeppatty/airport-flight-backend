@@ -5,7 +5,7 @@ import {
   createAirline,
   updateAirline,
   deleteAirline,
-} from '../controllers/airlineController.js';
+} from '../controllers/AirlineController.js';
 import { protect, adminOnly } from '../middleware/auth.js';
 
 const router = express.Router();
