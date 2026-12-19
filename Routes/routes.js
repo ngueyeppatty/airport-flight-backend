@@ -17,8 +17,8 @@ router.get('/routes', getRoutes);
 // PRIVATE ADMIN ROUTES
 router.use(protect, adminOnly);
 
-router.post('/routes', createRoute);
-router.put('/routes/:id', updateRoute);
-router.delete('/routes/:id', deleteRoute);
+router.post('/', createRoute);
+router.put('/:id', updateRoute);
+router.delete('/:id', deleteRoute);
 
 export default router;

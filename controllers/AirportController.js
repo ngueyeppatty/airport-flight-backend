@@ -2,7 +2,7 @@ import Airport from '../models/Airport.js';
 import Route from '../models/Route.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { HttpError } from '../utils/HttpError.js';
-import { getPaging, escapeRegex } from '../utils/pagination.js';
+import { getPaging } from '../utils/pagination.js';
 
 const FIELDS = ['name', 'code', 'city', 'country', 'terminals', 'gates', 'isHub', 'status'];
 

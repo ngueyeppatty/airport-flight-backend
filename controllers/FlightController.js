@@ -2,7 +2,7 @@ import Flight from '../models/Flight.js';
 import Route from '../models/Route.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { HttpError } from '../utils/HttpError.js';
-import { getPaging, escapeRegex } from '../utils/pagination.js';
+import { getPaging} from '../utils/pagination.js';
 import { flightPopulate } from '../utils/populate.js';
 import { checkConflicts } from '../utils/conflicts.js';
 import { canChange } from '../utils/flightStatus.js';

@@ -15,10 +15,10 @@ const router = express.Router();
 // PRIVATE ADMIN ROUTES
 router.use(protect, adminOnly);
 
-router.get('/aircrafts', getAircraft);
-router.get('/aircrafts/:id',getAircraftById);
-router.post('/aircrafts', createAircraft);
-router.put('/aircrafts/:id', updateAircraft);
-router.delete('/aircrafts/:id', deleteAircraft);
+router.get('/', getAircraft);
+router.get('/:id',getAircraftById);
+router.post('/', createAircraft);
+router.put('/:id', updateAircraft);
+router.delete('/:id', deleteAircraft);
 
 export default router;

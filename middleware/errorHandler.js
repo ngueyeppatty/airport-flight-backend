@@ -1,3 +1,5 @@
+import { logInfo, logError } from '../utils/logger.js';
+
 // Runs when no route matched the URL
 export const notFound = (req, res, next) => {
   res.status(404);
@@ -27,10 +29,13 @@ export const errorHandler = (err, req, res, next) => {
   }
 
   // 3. real crashes: log for you, hide the details from visitors in production
-  if (status >= 500) {
-    console.error(err);
-    if (process.env.NODE_ENV === 'production') message = 'Something went wrong on the server';
-  }
+ const where = `${req.method} ${req.originalUrl}`;
+if (status >= 500) {
+  logError(`${status} ${where} - ${err.message}`, err);   // full trace in error.log
+  if (process.env.NODE_ENV === 'production') message = 'Something went wrong on the server';
+} else {
+  logInfo(`${status} ${where} - ${message}`);              // short line in app.log
+}
 
   res.status(status).json({ message });
 };

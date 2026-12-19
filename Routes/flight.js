@@ -14,15 +14,15 @@ import { protect, adminOnly } from '../middleware/auth.js';
 const router = express.Router();
 
 // PUBLIC ROUTES
-router.get('/flights', getFlights);
-router.get('/flights/:id', getFlight);
+router.get('/', getFlights);
+router.get('/:id', getFlight);
 
 // PRIVATE ADMIN ROUTES
 router.use(protect, adminOnly);
 
-router.post('/flights', createFlight);
-router.put('/flights/:id', updateFlight);
-router.patch('/flights/:id/status', updateFlightStatus);
-router.delete('/flights/:id', deleteFlight);
+router.post('/', createFlight);
+router.put('/:id', updateFlight);
+router.patch('/:id/status', updateFlightStatus);
+router.delete('/:id', deleteFlight);
 
 export default router;

@@ -8,7 +8,7 @@ import {
 const router = express.Router();
 
 // PUBLIC ROUTES
-router.get('/search/flights', searchFlights);
-router.get('/search/path', searchPath);
+router.get('/flights', searchFlights);
+router.get('/path', searchPath);
 
 export default router;
