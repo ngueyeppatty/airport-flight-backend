@@ -7,27 +7,34 @@ import { getPaging } from '../utils/pagination.js';
 const FIELDS = ['name', 'code', 'city', 'country', 'terminals', 'gates', 'isHub', 'status'];
 
 // GET /api/airports?search=&status=&page=&limit=   (or ?all=true for dropdowns)
+// Update getAirports
 export const getAirports = asyncHandler(async (req, res) => {
   const filter = {};
+  
+  // Airport admin can only see their own airport
+  if (req.user?.role === 'airport_admin' && req.user.airport) {
+    filter._id = req.user.airport;
+  }
+  
   if (req.query.status) filter.status = String(req.query.status);
   if (req.query.search) {
     const rx = new RegExp(escapeRegex(String(req.query.search)), 'i');
     filter.$or = [{ name: rx }, { code: rx }, { city: rx }];
   }
-
+  
   if (req.query.all === 'true') {
     const data = await Airport.find(filter).sort('code');
     return res.json({ data, page: 1, pages: 1, total: data.length });
   }
-
+  
   const { page, limit, skip } = getPaging(req.query);
   const [data, total] = await Promise.all([
     Airport.find(filter).sort('name').skip(skip).limit(limit),
     Airport.countDocuments(filter),
   ]);
+  
   res.json({ data, page, pages: Math.ceil(total / limit) || 1, total });
 });
-
 // GET /api/airports/:id
 export const getAirport = asyncHandler(async (req, res) => {
   const airport = await Airport.findById(req.params.id);

@@ -134,10 +134,20 @@ const seed = async () => {
   });
   await Flight.insertMany(flights);
   await Airline.insertMany(AIRLINES);
+  await User.create({
+  name: 'Airport Admin',
+  email: 'airport@aerolink.test',
+  password: 'Airport123!',
+  role: 'airport_admin',
+  airport: airportId['DLA'], // Assign to Douala airport
+});
+
+
 
   console.log(`Done: ${airports.length} airports, ${routes.length} routes, ${aircraft.length} aircraft, ${flights.length} flights`);
   console.log('Admin:     admin@aerolink.test / Admin123!');
   console.log('Passenger: passenger@aerolink.test / Passenger123!');
+  console.log(' Airport Admin: airport@aerolink.test / Airport123!');
   await mongoose.disconnect();
 };
 

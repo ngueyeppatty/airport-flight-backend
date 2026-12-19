@@ -2,7 +2,7 @@ import Airline from '../models/Airline.js';
 import Flight from '../models/Flight.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { HttpError } from '../utils/HttpError.js';
-import { getPaging, escapeRegex } from '../utils/pagination.js';
+import { getPaging } from '../utils/pagination.js';
 
 const FIELDS = ['name', 'code', 'country', 'email', 'status'];
 

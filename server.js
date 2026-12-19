@@ -5,6 +5,8 @@ import connectDB from './config/db.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import morgan from 'morgan';
 import { accessLogStream, logInfo, logError } from './utils/logger.js';
+import activityLogRoutes from './routes/activityLogRoutes.js';
+import notificationRoutes from './routes/notificationRoutes.js';
 
 import authRoutes from './Routes/auth.js';
 import airportRoutes from './Routes/airport.js';
@@ -13,6 +15,8 @@ import aircraftRoutes from './Routes/aircraft.js';
 import flightRoutes from './Routes/flight.js';
 import searchRoutes from './Routes/searchRoutes.js';
 import airlineRoutes from './Routes/airline.js';
+import activityLogRoutes from './Routes/activity.js';
+import notificationRoutes from './Routes/notifications.js';
 
 const app = express();
 
@@ -32,6 +36,8 @@ app.use('/api/aircraft', aircraftRoutes);
 app.use('/api/flights', flightRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/airlines', airlineRoutes); 
+app.use('/api/activity-logs', activityLogRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 // these two MUST stay last
 app.use(notFound);
