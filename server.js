@@ -5,8 +5,7 @@ import connectDB from './config/db.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import morgan from 'morgan';
 import { accessLogStream, logInfo, logError } from './utils/logger.js';
-import activityLogRoutes from './routes/activityLogRoutes.js';
-import notificationRoutes from './routes/notificationRoutes.js';
+
 
 import authRoutes from './Routes/auth.js';
 import airportRoutes from './Routes/airport.js';

@@ -1,5 +1,5 @@
 import express from 'express';
-import { getActivityLogs, getActivityStats } from '../controllers/activityLogController.js';
+import { getActivityLogs, getActivityStats } from '../controllers/ActivityLogController.js';
 import { protect, allowRoles } from '../middleware/auth.js';
 
 const router = express.Router();
