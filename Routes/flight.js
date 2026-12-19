@@ -9,7 +9,7 @@ import {
     deleteFlight
 } from '../controllers/FlightController.js';
 
-import { protect, adminOnly } from '../middleware/auth.js';
+import { protect, adminOnly, allowRoles } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -20,9 +20,8 @@ router.get('/:id', getFlight);
 // PRIVATE ADMIN ROUTES
 router.use(protect, adminOnly);
 
-router.post('/', createFlight);
-router.put('/:id', updateFlight);
-router.patch('/:id/status', updateFlightStatus);
-router.delete('/:id', deleteFlight);
-
+router.post('/', protect,adminOnly, createFlight);
+router.put('/:id', protect, adminOnly, updateFlight);
+router.patch('/:id/status', protect, adminOnly, updateFlightStatus);
+router.delete('/:id', protect, adminOnly, deleteFlight);
 export default router;

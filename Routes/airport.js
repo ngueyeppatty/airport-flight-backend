@@ -8,7 +8,7 @@ import {
     deleteAirport
 } from '../controllers/AirportController.js';
 
-import { protect, adminOnly } from '../middleware/auth.js';
+import { protect, adminOnly, allowRoles } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -19,8 +19,9 @@ router.get('/:id', getAirport);
 // PRIVATE ADMIN ROUTES
 router.use(protect, adminOnly);
 
-router.post('/', createAirport);
-router.put('/:id', updateAirport);
-router.delete('/:id', deleteAirport);
-
+router.get('/', protect,adminOnly, getAirports);
+router.get('/:id', protect, adminOnly, getAirport);
+router.post('/', protect, adminOnly, createAirport);
+router.put('/:id', protect, adminOnly, updateAirport);
+router.delete('/:id', protect, adminOnly, deleteAirport);
 export default router;

@@ -94,9 +94,15 @@ const seed = async () => {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('Connected. Clearing old data...');
   await Promise.all([User, Flight, Route, Aircraft, Airport,Airline].map((M) => M.deleteMany({})));
-
+  await User.create({
+  name: 'Airport Admin',
+  email: 'airport@aerolink.test',
+  password: 'Airport123!',
+  role: 'airport_admin',
+  airport: airportId['DLA'], // Assign to Douala airport
+});
   // Users: use create() so the password-hashing hook runs (insertMany would skip it)
-  await User.create({ name: 'Admin User', email: 'admin@aerolink.test', password: 'Admin123!', role: 'admin' });
+  await User.create({ name: 'Admin ', email: 'admin@aerolink.test', password: 'Admin123!', role: 'super_admin' });
   await User.create({ name: 'Test Passenger', email: 'passenger@aerolink.test', password: 'Passenger123!' });
 
   const airports = await Airport.insertMany(AIRPORTS.map((a) => ({ ...a, gates: GATES })));
@@ -134,20 +140,14 @@ const seed = async () => {
   });
   await Flight.insertMany(flights);
   await Airline.insertMany(AIRLINES);
-  await User.create({
-  name: 'Airport Admin',
-  email: 'airport@aerolink.test',
-  password: 'Airport123!',
-  role: 'airport_admin',
-  airport: airportId['DLA'], // Assign to Douala airport
-});
+  
 
 
 
   console.log(`Done: ${airports.length} airports, ${routes.length} routes, ${aircraft.length} aircraft, ${flights.length} flights`);
-  console.log('Admin:     admin@aerolink.test / Admin123!');
+  console.log('Admin: admin@aerolink.test / Admin123!');
   console.log('Passenger: passenger@aerolink.test / Passenger123!');
-  console.log(' Airport Admin: airport@aerolink.test / Airport123!');
+  console.log(' airport_admin: airport@aerolink.test / Airport123!');
   await mongoose.disconnect();
 };
 

@@ -32,7 +32,7 @@ export const protect = asyncHandler(async (req, res, next) => {
 
 // Guard 2: you must be an admin (always used AFTER protect)
 export const adminOnly = (req, res, next) => {
-  if (req.user && ['admin', 'superadmin', 'airport_admin'].includes(req.user.role)) {
+  if (req.user && ['superadmin', 'airport_admin'].includes(req.user.role)) {
     return next();
   }
   res.status(403);
