@@ -5,6 +5,7 @@ import Airport from '../models/Airport.js';
 import Route from '../models/Route.js';
 import Aircraft from '../models/Aircraft.js';
 import Flight from '../models/Flight.js';
+import Airline from '../models/Airline.js';
 
 if (process.env.NODE_ENV === 'production') {
   console.error('Refusing to seed: NODE_ENV is production');
@@ -60,6 +61,17 @@ const AIRCRAFT = [
   { registration: 'TJ-MNO', model: 'Boeing 737-700', capacity: 140, status: 'maintenance' },
 ];
 
+const AIRLINES = [
+  { name: 'SkyBridge Airways', code: 'SBA', country: 'USA', email: 'contact@skybridge.com', status: 'active' },
+  { name: 'Atlantic Wings', code: 'ATW', country: 'UK', email: 'info@atlanticwings.com', status: 'active' },
+  { name: 'Horizon Air', code: 'HZA', country: 'France', email: 'support@horizonair.fr', status: 'inactive' },
+  { name: 'BluePeak Airlines', code: 'BPA', country: 'Canada', email: 'hello@bluepeak.ca', status: 'active' },
+  { name: 'Emirates', code: 'UAE', country: 'UAE', email: 'contact@emirates.com', status: 'active' },
+  { name: 'Qatar Airways', code: 'QTR', country: 'Qatar', email: 'info@qatarairways.com', status: 'active' },
+  { name: 'Lufthansa', code: 'DLH', country: 'Germany', email: 'service@lufthansa.com', status: 'active' },
+  { name: 'Turkish Airlines', code: 'THY', country: 'Turkey', email: 'info@thy.com', status: 'active' },
+];
+
 // [flight number, aircraft, from, to, departure time, price]
 // Every aircraft ends the day at the airport where it starts the next one,
 // and waits at least 45 minutes between two flights.
@@ -81,7 +93,7 @@ const DAILY_PLAN = [
 const seed = async () => {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('Connected. Clearing old data...');
-  await Promise.all([User, Flight, Route, Aircraft, Airport].map((M) => M.deleteMany({})));
+  await Promise.all([User, Flight, Route, Aircraft, Airport,Airline].map((M) => M.deleteMany({})));
 
   // Users: use create() so the password-hashing hook runs (insertMany would skip it)
   await User.create({ name: 'Admin User', email: 'admin@aerolink.test', password: 'Admin123!', role: 'admin' });
@@ -121,6 +133,7 @@ const seed = async () => {
     });
   });
   await Flight.insertMany(flights);
+  await Airline.insertMany(AIRLINES);
 
   console.log(`Done: ${airports.length} airports, ${routes.length} routes, ${aircraft.length} aircraft, ${flights.length} flights`);
   console.log('Admin:     admin@aerolink.test / Admin123!');
