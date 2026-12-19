@@ -12,6 +12,7 @@ import routeRoutes from './Routes/routes.js';
 import aircraftRoutes from './Routes/aircraft.js';
 import flightRoutes from './Routes/flight.js';
 import searchRoutes from './Routes/searchRoutes.js';
+import airlineRoutes from './Routes/airline.js';
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use('/api/routes', routeRoutes);
 app.use('/api/aircraft', aircraftRoutes);
 app.use('/api/flights', flightRoutes);
 app.use('/api/search', searchRoutes);
+app.use('/api/airlines', airlineRoutes); 
 
 // these two MUST stay last
 app.use(notFound);
