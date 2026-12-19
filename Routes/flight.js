@@ -24,8 +24,5 @@ router.delete('/:id', deleteFlight);
 // PRIVATE ADMIN ROUTES
  router.use(protect, adminOnly);
 
-router.post('/', createFlight);
-router.put('/:id', updateFlight);
-router.patch('/:id/status',  updateFlightStatus);
-router.delete('/:id', deleteFlight);
+
 export default router;

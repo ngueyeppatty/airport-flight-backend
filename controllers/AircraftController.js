@@ -12,18 +12,6 @@ export const getAircraft = asyncHandler(async (req, res) => {
   res.json({ data, page: 1, pages: 1, total: data.length });
 });
 
-// GET /api/aircraft/:id
-export const getAircraftById = asyncHandler(async (req, res) => {
-    const aircraft = await Aircraft.findById(req.params.id);
-
-    if (!aircraft) {
-        res.status(404);
-        throw new Error('Aircraft not found');
-    }
-
-    res.json(aircraft);
-});
-
 // POST /api/aircraft   (admin)
 export const createAircraft = asyncHandler(async (req, res) => {
   const values = {};

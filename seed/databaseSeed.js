@@ -5,7 +5,6 @@ import Airport from '../models/Airport.js';
 import Route from '../models/Route.js';
 import Aircraft from '../models/Aircraft.js';
 import Flight from '../models/Flight.js';
-import Airline from '../models/Airline.js';
 
 if (process.env.NODE_ENV === 'production') {
   console.error('Refusing to seed: NODE_ENV is production');
@@ -14,8 +13,7 @@ if (process.env.NODE_ENV === 'production') {
 
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
-const midnight = new Date(); 
-midnight.setUTCHours(0, 0, 0, 0);
+const midnight = new Date(); midnight.setUTCHours(0, 0, 0, 0);
 
 // day 0 = today, day 1 = tomorrow, time = "HH:MM" in UTC
 const at = (day, time) => {
@@ -62,23 +60,14 @@ const AIRCRAFT = [
   { registration: 'TJ-MNO', model: 'Boeing 737-700', capacity: 140, status: 'maintenance' },
 ];
 
-const AIRLINES = [
-  { name: 'SkyBridge Airways', code: 'SBA', country: 'USA', email: 'contact@skybridge.com', status: 'active' },
-  { name: 'Atlantic Wings', code: 'ATW', country: 'UK', email: 'info@atlanticwings.com', status: 'active' },
-  { name: 'Horizon Air', code: 'HZA', country: 'France', email: 'support@horizonair.fr', status: 'inactive' },
-  { name: 'BluePeak Airlines', code: 'BPA', country: 'Canada', email: 'hello@bluepeak.ca', status: 'active' },
-  { name: 'Emirates', code: 'UAE', country: 'UAE', email: 'contact@emirates.com', status: 'active' },
-  { name: 'Qatar Airways', code: 'QTR', country: 'Qatar', email: 'info@qatarairways.com', status: 'active' },
-  { name: 'Lufthansa', code: 'DLH', country: 'Germany', email: 'service@lufthansa.com', status: 'active' },
-  { name: 'Turkish Airlines', code: 'THY', country: 'Turkey', email: 'info@thy.com', status: 'active' },
-];
-
 // [flight number, aircraft, from, to, departure time, price]
+// Every aircraft ends the day at the airport where it starts the next one,
+// and waits at least 45 minutes between two flights.
 const DAILY_PLAN = [
   ['SG 101', 'TJ-ABC', 'DLA', 'CDG', '08:00', 520],
   ['SG 102', 'TJ-ABC', 'CDG', 'DLA', '16:00', 540],
   ['SG 201', 'TJ-DEF', 'DLA', 'BRU', '10:00', 480],
-  ['SG 202', 'TJ-DEF', 'BRU', 'DLA', '18:00', 500],
+  ['SG 202', 'TJ-DEF', 'BRU', 'DLA', '18:00', 500],   // lands after midnight, that is fine
   ['SG 301', 'TJ-GHI', 'DLA', 'NSI', '07:00', 60],
   ['SG 302', 'TJ-GHI', 'NSI', 'DLA', '09:00', 60],
   ['SG 303', 'TJ-GHI', 'DLA', 'NSI', '17:00', 65],
@@ -92,15 +81,15 @@ const DAILY_PLAN = [
 const seed = async () => {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('Connected. Clearing old data...');
-  
-  // 1. Clear old data
-  await Promise.all([User, Flight, Route, Aircraft, Airport, Airline].map((M) => M.deleteMany({})));
+  await Promise.all([User, Flight, Route, Aircraft, Airport].map((M) => M.deleteMany({})));
 
-  // 2. Insert Airports & create map (MUST happen before creating Airport Admin)
+  // Users: use create() so the password-hashing hook runs (insertMany would skip it)
+  await User.create({ name: 'Admin User', email: 'admin@aerolink.test', password: 'Admin123!', role: 'admin' });
+  await User.create({ name: 'Test Passenger', email: 'passenger@aerolink.test', password: 'Passenger123!' });
+
   const airports = await Airport.insertMany(AIRPORTS.map((a) => ({ ...a, gates: GATES })));
   const airportId = Object.fromEntries(airports.map((a) => [a.code, a._id]));
 
-  // 3. Insert Routes
   const routeDocs = ROUTES.flatMap(([a, b, distanceKm, durationMin]) => [
     { origin: airportId[a], destination: airportId[b], distanceKm, durationMin },
     { origin: airportId[b], destination: airportId[a], distanceKm, durationMin },
@@ -109,38 +98,11 @@ const seed = async () => {
   const routeOf = (from, to) =>
     routes.find((r) => r.origin.equals(airportId[from]) && r.destination.equals(airportId[to]));
 
-  // 4. Insert Aircraft
   const aircraft = await Aircraft.insertMany(AIRCRAFT);
   const aircraftOf = Object.fromEntries(aircraft.map((a) => [a.registration, a._id]));
 
-  // 5. Insert Airlines
-  await Airline.insertMany(AIRLINES);
-
-  // 6. Create Users (Now airportId['DLA'] is safely available)
-  // await User.create({ 
-  //   name: 'Airport Admin', 
-  //   email: 'airport@aerolink.test', 
-  //   password: 'Airport123!', 
-  //   role: 'airport_admin', 
-  //   airport: airportId['DLA'] // Assign to Douala airport
-  // });
-  
-  await User.create({ 
-    name: 'Super Admin', 
-    email: 'admin@skyvista.com', 
-    password: 'Admin123!', 
-    role: 'super_admin' 
-  });
-  
-  // await User.create({ 
-  //   name: 'Test Passenger', 
-  //   email: 'passenger@aerolink.test', 
-  //   password: 'Passenger123!' 
-  // });
-
-  // 7. Insert Flights
   const flights = [];
-  [0, 1].forEach((day) => { // today and tomorrow
+  [0, 1].forEach((day) => {                       // today and tomorrow
     DAILY_PLAN.forEach(([flightNumber, reg, from, to, time, price], i) => {
       const route = routeOf(from, to);
       const departureTime = at(day, time);
@@ -160,15 +122,13 @@ const seed = async () => {
   });
   await Flight.insertMany(flights);
 
-  console.log(`Done: ${airports.length} airports, ${routes.length} routes, ${aircraft.length} aircraft, ${flights.length} flights, ${AIRLINES.length} airlines`);
-  console.log(' Super Admin: admin@skyvista.com /Admin123!');
-  console.log(' Airport Admin: airport@aerolink.test / Airport123!');
-  console.log(' Passenger: passenger@aerolink.test / Passenger123!');
-  
+  console.log(`Done: ${airports.length} airports, ${routes.length} routes, ${aircraft.length} aircraft, ${flights.length} flights`);
+  console.log('Admin: admin@aerolink.test / Admin123!');
+  console.log('Passenger: passenger@aerolink.test / Passenger123!');
   await mongoose.disconnect();
 };
 
 seed().catch((err) => {
-  console.error('Seeding failed:', err);
+  console.error(err);
   process.exit(1);
 });

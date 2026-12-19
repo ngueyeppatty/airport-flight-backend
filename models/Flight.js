@@ -8,7 +8,7 @@ const flightSchema = new mongoose.Schema(
     departureTime: { type: Date, required: true },
     arrivalTime: { type: Date, required: true },
     gate: { type: String, required: true, trim: true },
-    airline: { type: String, required: [true, 'Airline is required'], trim: true },
+        airline: { type: String, required: [true, 'Airline is required'], trim: true },
     terminal: { type: String, trim: true, default: '' },
     statusHistory: [
       {

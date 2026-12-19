@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { asyncHandler } from './asyncHandler.js';
 
-// Guard 1: You must be logged in
+// Guard 1: you must be logged in
 export const protect = asyncHandler(async (req, res, next) => {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) {
@@ -10,6 +10,7 @@ export const protect = asyncHandler(async (req, res, next) => {
     throw new Error('Not logged in');
   }
   const token = header.split(' ')[1];
+
   let decoded;
   try {
     decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -17,6 +18,7 @@ export const protect = asyncHandler(async (req, res, next) => {
     res.status(401);
     throw new Error('Token is invalid or expired');
   }
+
   const user = await User.findById(decoded.id);
   if (!user) {
     res.status(401);
@@ -26,10 +28,9 @@ export const protect = asyncHandler(async (req, res, next) => {
   next();
 });
 
-// Guard 2: You must be an admin (always used AFTER protect)
+// Guard 2: you must be an admin (always used AFTER protect)
 export const adminOnly = (req, res, next) => {
   if (req.user && req.user.role === 'admin') return next();
   res.status(403);
   throw new Error('Admins only');
 };
-
