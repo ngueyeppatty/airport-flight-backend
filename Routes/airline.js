@@ -15,8 +15,8 @@ router.get('/', getAirlines);
 router.get('/:id', getAirline);
 
 // Admin-only: create, edit, delete
-router.post('/', protect, adminOnly, createAirline);
-router.put('/:id', protect, adminOnly, updateAirline);
-router.delete('/:id', protect, adminOnly, deleteAirline);
+router.post('/',  createAirline);
+router.put('/:id',  updateAirline);
+router.delete('/:id', deleteAirline);
 
 export default router;

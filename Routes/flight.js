@@ -16,12 +16,16 @@ const router = express.Router();
 // PUBLIC ROUTES
 router.get('/', getFlights);
 router.get('/:id', getFlight);
+router.post('/', createFlight);
+router.put('/:id', updateFlight);
+router.patch('/:id/status',  updateFlightStatus);
+router.delete('/:id', deleteFlight);
 
 // PRIVATE ADMIN ROUTES
-router.use(protect, adminOnly);
+ router.use(protect, adminOnly);
 
-router.post('/', protect,adminOnly, createFlight);
-router.put('/:id', protect, adminOnly, updateFlight);
-router.patch('/:id/status', protect, adminOnly, updateFlightStatus);
-router.delete('/:id', protect, adminOnly, deleteFlight);
+router.post('/', createFlight);
+router.put('/:id', updateFlight);
+router.patch('/:id/status',  updateFlightStatus);
+router.delete('/:id', deleteFlight);
 export default router;

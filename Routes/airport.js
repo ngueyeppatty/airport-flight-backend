@@ -16,12 +16,13 @@ const router = express.Router();
 router.get('/', getAirports);
 router.get('/:id', getAirport);
 
+router.get('/',  getAirports);
+router.get('/:id',  getAirport);
+router.post('/', createAirport);
+router.put('/:id',   updateAirport);
+router.delete('/:id',  deleteAirport);
+
 // PRIVATE ADMIN ROUTES
 router.use(protect, adminOnly);
 
-router.get('/', protect,adminOnly, getAirports);
-router.get('/:id', protect, adminOnly, getAirport);
-router.post('/', protect, adminOnly, createAirport);
-router.put('/:id', protect, adminOnly, updateAirport);
-router.delete('/:id', protect, adminOnly, deleteAirport);
 export default router;

@@ -7,6 +7,7 @@ import { getPaging } from '../utils/pagination.js';
 const FIELDS = [
   'name',
   'code',
+  'icao',
   'city',
   'country',
   'terminals',
@@ -18,7 +19,6 @@ const FIELDS = [
 // Prevent special regex characters in search input
 const escapeRegex = (value) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 // GET /api/airports
 // GET /api/airports?all=true
 export const getAirports = asyncHandler(async (req, res) => {

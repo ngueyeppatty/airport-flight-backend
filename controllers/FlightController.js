@@ -7,10 +7,6 @@ import { getPaging } from '../utils/pagination.js';
 import { flightPopulate } from '../utils/populate.js';
 import { checkConflicts } from '../utils/conflicts.js';
 import { canChange } from '../utils/flightStatus.js';
-import {
-  logActivity,
-  notifyAdmins,
-} from '../utils/activityLogger.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 

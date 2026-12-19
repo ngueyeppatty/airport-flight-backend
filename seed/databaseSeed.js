@@ -117,26 +117,26 @@ const seed = async () => {
   await Airline.insertMany(AIRLINES);
 
   // 6. Create Users (Now airportId['DLA'] is safely available)
-  await User.create({ 
-    name: 'Airport Admin', 
-    email: 'airport@aerolink.test', 
-    password: 'Airport123!', 
-    role: 'airport_admin', 
-    airport: airportId['DLA'] // Assign to Douala airport
-  });
+  // await User.create({ 
+  //   name: 'Airport Admin', 
+  //   email: 'airport@aerolink.test', 
+  //   password: 'Airport123!', 
+  //   role: 'airport_admin', 
+  //   airport: airportId['DLA'] // Assign to Douala airport
+  // });
   
   await User.create({ 
     name: 'Super Admin', 
-    email: 'admin@aerolink.test', 
+    email: 'admin@skyvista.com', 
     password: 'Admin123!', 
     role: 'super_admin' 
   });
   
-  await User.create({ 
-    name: 'Test Passenger', 
-    email: 'passenger@aerolink.test', 
-    password: 'Passenger123!' 
-  });
+  // await User.create({ 
+  //   name: 'Test Passenger', 
+  //   email: 'passenger@aerolink.test', 
+  //   password: 'Passenger123!' 
+  // });
 
   // 7. Insert Flights
   const flights = [];
@@ -161,7 +161,7 @@ const seed = async () => {
   await Flight.insertMany(flights);
 
   console.log(`Done: ${airports.length} airports, ${routes.length} routes, ${aircraft.length} aircraft, ${flights.length} flights, ${AIRLINES.length} airlines`);
-  console.log(' Super Admin: admin@aerolink.test / Admin123!');
+  console.log(' Super Admin: admin@skyvista.com /Admin123!');
   console.log(' Airport Admin: airport@aerolink.test / Airport123!');
   console.log(' Passenger: passenger@aerolink.test / Passenger123!');
   

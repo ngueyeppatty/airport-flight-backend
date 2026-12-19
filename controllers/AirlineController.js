@@ -5,7 +5,8 @@ import { HttpError } from '../utils/HttpError.js';
 import { getPaging } from '../utils/pagination.js';
 
 const FIELDS = ['name', 'code', 'country', 'email', 'status'];
-
+const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // GET /api/airlines?search=&status=&page=&limit= (or ?all=true for dropdowns)
 export const getAirlines = asyncHandler(async (req, res) => {
   const filter = {};

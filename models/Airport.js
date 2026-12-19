@@ -11,6 +11,7 @@ const airportSchema = new mongoose.Schema(
       trim: true,
       match: [/^[A-Z]{3}$/, 'Code must be exactly 3 letters, like DLA'],
     },
+    icao: { type: String, required: true, trim: true },
     city: { type: String, required: true, trim: true },
     country: { type: String, required: true, trim: true },
     gates: { type: [String], default: [] },
