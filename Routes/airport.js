@@ -8,7 +8,7 @@ import {
     deleteAirport
 } from '../controllers/AirportController.js';
 
-import { protect, adminOnly, allowRoles } from '../middleware/auth.js';
+import { protect, adminOnly } from '../middleware/auth.js';
 
 const router = express.Router();
 
